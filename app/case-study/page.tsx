@@ -1,0 +1,58 @@
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Loop — Engineering case study',
+  description: 'Private engineering case study for Loop, a local-first autonomous AI engineering team for macOS.',
+  robots: { index: false, follow: false },
+};
+
+function Mark() {
+  return <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-violet-500 text-white"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="m12 3-1.5 6.5L4 12l6.5 2.5L12 21l1.5-6.5L20 12l-6.5-2.5L12 3Z"/><path d="m19 3-.5 2.5L16 6l2.5.5L19 9l.5-2.5L22 6l-2.5-.5L19 3Z"/></svg></span>;
+}
+
+function Arrow() {
+  return <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M4 12h15"/><path d="m13 6 6 6-6 6"/></svg>;
+}
+
+function ArchitectureDiagram() {
+  return <div className="relative overflow-hidden rounded-2xl border hairline bg-[#0e0e12] p-5 sm:p-8">
+    <svg className="absolute inset-0 h-full w-full opacity-40" viewBox="0 0 900 430" preserveAspectRatio="none" aria-hidden="true"><path d="M205 102H320M580 102h115M205 322h115M580 322h115M450 158v110" stroke="#8b5cf6" strokeDasharray="5 7"/><circle cx="205" cy="102" r="3" fill="#a78bfa"/><circle cx="695" cy="102" r="3" fill="#a78bfa"/><circle cx="205" cy="322" r="3" fill="#a78bfa"/><circle cx="695" cy="322" r="3" fill="#a78bfa"/><circle cx="450" cy="158" r="3" fill="#a78bfa"/><circle cx="450" cy="268" r="3" fill="#a78bfa"/></svg>
+    <div className="relative grid gap-5 sm:grid-cols-3 sm:items-center"><div className="space-y-5"><Node title="Mission input" detail="goal + constraints"/><Node title="Local workspace" detail="repo + worktrees"/></div><div className="mx-auto w-full max-w-[220px] rounded-2xl border border-violet-400/40 bg-violet-500/[.13] p-5 text-center shadow-[0_0_50px_rgba(139,92,246,.12)]"><div className="mx-auto flex h-10 w-10 items-center justify-center rounded-xl bg-violet-500 text-white"><Mark /></div><p className="mt-4 text-sm font-medium text-white">Loop orchestrator</p><p className="mt-2 text-xs leading-5 text-violet-200/70">plan · delegate · verify · review</p></div><div className="space-y-5"><Node title="Agent runtime" detail="scout · build · test"/><Node title="Human review" detail="diff · approve · iterate"/></div></div>
+    <p className="relative mt-8 text-center font-mono text-[11px] text-zinc-600">all source and agent state remain on the developer&apos;s Mac by default</p>
+  </div>;
+}
+
+function Node({ title, detail }: { title: string; detail: string }) {
+  return <div className="rounded-xl border hairline bg-white/[.035] px-4 py-3"><p className="text-sm text-zinc-200">{title}</p><p className="mt-1 font-mono text-[10px] text-zinc-600">{detail}</p></div>;
+}
+
+export default function CaseStudyPage() {
+  return <main className="noise min-h-screen overflow-hidden bg-[#0a0a0c] text-zinc-300">
+    <div className="pointer-events-none absolute inset-0 grid-bg" />
+    <div className="relative mx-auto max-w-5xl px-6 pb-24 pt-10 lg:px-8 lg:pt-16">
+      <div className="flex items-center gap-3 text-sm text-zinc-500"><Mark /><span>loop</span><span className="text-zinc-700">/</span><span>engineering case study</span></div>
+      <div className="mt-20 max-w-4xl"><div className="mb-6 inline-flex items-center gap-2 rounded-full border hairline bg-white/[.035] px-3 py-1.5 font-mono text-[11px] uppercase tracking-[.16em] text-violet-300"><span className="h-1.5 w-1.5 rounded-full bg-violet-400" /> private project · employer preview</div><h1 className="text-5xl font-medium leading-[.98] tracking-[-.055em] text-white sm:text-7xl">Building a calmer<br /><span className="bg-gradient-to-r from-violet-300 via-fuchsia-200 to-white bg-clip-text text-transparent">way to ship software.</span></h1><p className="mt-8 max-w-2xl text-lg leading-8 text-zinc-400">Loop is a local-first autonomous AI engineering team for macOS. I designed and built the product concept, marketing surface, and integration boundary around one question: what if the developer gave direction once, then reviewed progress instead of prompting every step?</p></div>
+
+      <div className="mt-14 grid gap-3 sm:grid-cols-3"><Stat label="Role" value="Product engineer"/><Stat label="Focus" value="Systems + UX"/><Stat label="Status" value="Early access"/></div>
+
+      <section className="mt-24"><SectionLabel>01 / Product walkthrough</SectionLabel><div className="mt-6 grid gap-5 lg:grid-cols-[1.35fr_.65fr]"><div className="flex min-h-[330px] items-center justify-center rounded-2xl border hairline bg-[#101014] p-8"><div className="w-full max-w-2xl rounded-xl border hairline bg-[#0b0b0e] shadow-2xl shadow-black/30"><div className="flex items-center justify-between border-b hairline px-4 py-3 text-[10px] text-zinc-600"><span>loop / mission-control</span><span className="text-violet-400">● ready for review</span></div><div className="grid sm:grid-cols-[1.1fr_.9fr]"><div className="p-5"><p className="font-mono text-[10px] text-zinc-600">ACTIVE MISSION</p><p className="mt-2 text-sm text-white">Ship the onboarding flow</p><div className="mt-7 space-y-4"><Activity name="Scout" copy="mapped the auth surface" state="done"/><Activity name="Builder" copy="opened a local worktree" state="working"/><Activity name="Verifier" copy="12 checks passing" state="done"/></div></div><div className="border-t hairline p-5 sm:border-l sm:border-t-0"><p className="font-mono text-[10px] text-zinc-600">HANDOFF</p><p className="mt-2 text-sm text-zinc-300">Review the diff</p><div className="mt-7 rounded-lg border hairline bg-white/[.03] p-3 font-mono text-[10px] leading-5 text-zinc-500"><span className="text-emerald-300">+ 12 files changed</span><br /><span className="text-zinc-600">~ onboarding / first-run</span><br /><span className="text-zinc-600">✓ tests / auth-flow</span></div></div></div></div></div><div className="rounded-2xl border hairline bg-white/[.025] p-6"><p className="text-sm text-white">Demo asset</p><p className="mt-3 text-sm leading-6 text-zinc-500">Add the 60–90 second product walkthrough here when the recording is ready.</p><div className="mt-6 rounded-xl border border-dashed border-violet-400/30 bg-violet-400/[.05] p-5"><p className="font-mono text-[10px] uppercase tracking-wider text-violet-300">Drop-in location</p><p className="mt-2 break-all font-mono text-xs text-zinc-500">/public/loop-demo.mp4</p><p className="mt-4 text-xs leading-5 text-zinc-600">The page is intentionally honest about media that has not been added yet.</p></div></div></div></section>
+
+      <section className="mt-24"><SectionLabel>02 / Architecture</SectionLabel><h2 className="mt-5 max-w-2xl text-3xl font-medium tracking-[-.035em] text-white sm:text-4xl">A local control plane for autonomous work.</h2><p className="mt-5 max-w-2xl text-base leading-7 text-zinc-500">The architecture separates mission coordination from agent execution. That keeps the interaction model understandable, gives the user an explicit review boundary, and avoids treating the marketing site as the desktop engine.</p><div className="mt-8"><ArchitectureDiagram /></div></section>
+
+      <section className="mt-24"><SectionLabel>03 / Engineering decisions</SectionLabel><div className="mt-7 grid gap-3 md:grid-cols-2"><Decision title="Next.js App Router" copy="Used for a fast, type-safe marketing surface with static pages and a small server route for license activation."/><Decision title="Configuration-gated integrations" copy="Checkout and activation do not pretend to work until provider configuration exists. Sandbox and production are separated by environment variables."/><Decision title="Local-first product boundary" copy="The website communicates the product without bundling or implying access to the desktop engine. The control plane stays observable and reviewable."/><Decision title="Progressive disclosure" copy="The main site stays conversion-focused; this direct-link case study exposes the system thinking and implementation detail employers care about."/></div></section>
+
+      <section className="mt-24"><SectionLabel>04 / Case study</SectionLabel><div className="mt-7 grid gap-4 md:grid-cols-3"><CaseBlock title="Challenge" body="AI coding tools often make the developer manage a long conversation, keep context alive, and manually coordinate the next step."/><CaseBlock title="Solution" body="Loop turns a goal into a visible mission. Specialized roles scout, build, and verify in a local workspace, while the developer remains the approval boundary."/><CaseBlock title="Result" body="A coherent product concept with a focused interaction model, a responsive web presence, and explicit seams for payments, activation, analytics, and future engine work."/></div></section>
+
+      <section className="mt-24 border-t hairline pt-10"><div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end"><div><SectionLabel>05 / What I would ship next</SectionLabel><h2 className="mt-4 text-2xl font-medium text-white">The next engineering loop.</h2></div><span className="font-mono text-xs text-zinc-600">prototype → instrument → learn</span></div><div className="mt-7 grid gap-3 sm:grid-cols-3"><NextStep n="01" text="Capture real mission telemetry and review latency."/><NextStep n="02" text="Ship the signed macOS build and onboarding path."/><NextStep n="03" text="Use beta feedback to tune agent boundaries."/></div></section>
+
+      <footer className="mt-24 flex items-center justify-between border-t hairline pt-6 text-xs text-zinc-600"><span>Loop / private employer case study</span><span>Shared by direct URL</span></footer>
+    </div>
+  </main>;
+}
+
+function SectionLabel({ children }: { children: React.ReactNode }) { return <p className="font-mono text-[11px] uppercase tracking-[.2em] text-violet-300">{children}</p>; }
+function Stat({ label, value }: { label: string; value: string }) { return <div className="rounded-xl border hairline bg-white/[.025] p-5"><p className="font-mono text-[10px] uppercase tracking-wider text-zinc-600">{label}</p><p className="mt-2 text-sm text-zinc-200">{value}</p></div>; }
+function Activity({ name, copy, state }: { name: string; copy: string; state: string }) { return <div className="flex items-center gap-3"><span className={`flex h-6 w-6 items-center justify-center rounded-md text-[10px] ${state === 'working' ? 'bg-violet-400/15 text-violet-300' : 'bg-white/[.05] text-zinc-500'}`}>{state === 'done' ? '✓' : '•'}</span><div className="flex-1"><p className="text-xs text-zinc-300">{name}</p><p className="text-[10px] text-zinc-600">{copy}</p></div><span className="text-[10px] text-zinc-700">{state}</span></div>; }
+function Decision({ title, copy }: { title: string; copy: string }) { return <div className="rounded-xl border hairline bg-white/[.025] p-6"><div className="flex items-center justify-between"><h3 className="text-sm text-white">{title}</h3><Arrow /></div><p className="mt-3 text-sm leading-6 text-zinc-500">{copy}</p></div>; }
+function CaseBlock({ title, body }: { title: string; body: string }) { return <div className="rounded-xl border hairline bg-[#101014] p-6"><p className="font-mono text-[10px] uppercase tracking-wider text-violet-300">{title}</p><p className="mt-4 text-sm leading-6 text-zinc-400">{body}</p></div>; }
+function NextStep({ n, text }: { n: string; text: string }) { return <div className="rounded-xl border hairline bg-white/[.025] p-5"><span className="font-mono text-xs text-violet-300">{n}</span><p className="mt-4 text-sm leading-6 text-zinc-400">{text}</p></div>; }
